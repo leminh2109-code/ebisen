@@ -5,6 +5,7 @@ import { PageHeader, Card, EmptyState } from '@/components/ui';
 import { SalesDetailTable } from './sales-detail-table';
 import { WeatherAnalysis } from './weather-analysis';
 import { groupByMonthDay } from './group';
+import { ExportButton } from './export-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,7 @@ export default async function SalesDetailPage() {
   const total = sales.reduce((s, i) => s + Number(i.amount), 0);
   const qty = sales.reduce((s, i) => s + Number(i.quantity), 0);
   const months = groupByMonthDay(sales, weatherByDay);
+  const availableMonths = [...new Set(sales.map((s) => s.sale_date.slice(0, 7)))].sort().reverse();
 
   return (
     <div>
@@ -27,6 +29,7 @@ export default async function SalesDetailPage() {
         subtitle={`${sales.length} lần bán · ${qty} bánh · ${formatCurrency(total)}`}
         action={
           <div className="flex items-center gap-2">
+            <ExportButton availableMonths={availableMonths} />
             {role === 'owner' && (
               <Link
                 href="/share"
