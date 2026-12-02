@@ -2,6 +2,7 @@ import { getPublicSalesView, type SaleRow } from '@/lib/queries';
 import { formatCurrency, today } from '@/lib/format';
 import { SalesDetailTable } from '@/app/(app)/revenue/detail/sales-detail-table';
 import { groupByMonthDay } from '@/app/(app)/revenue/detail/group';
+import { PublicExportButton } from './public-export-button';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,20 +42,24 @@ export default async function PublicSalesViewPage({
   const total = sales.reduce((s, i) => s + Number(i.amount), 0);
   const qty = sales.reduce((s, i) => s + Number(i.quantity), 0);
   const months = groupByMonthDay(sales);
+  const availableMonths = [...new Set(sales.map((s) => s.sale_date.slice(0, 7)))].sort().reverse();
 
   return (
     <div className="min-h-screen bg-background px-4 py-6">
       <div className="mx-auto max-w-4xl">
-        <header className="mb-5 flex items-center gap-2.5">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-fg font-bold">
-            e
-          </span>
-          <div>
-            <h1 className="font-semibold leading-tight">Bán hàng chi tiết</h1>
-            <p className="text-xs text-muted tabular">
-              {sales.length} lần bán · {qty} bánh · {formatCurrency(total)}
-            </p>
+        <header className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-accent-fg font-bold">
+              e
+            </span>
+            <div>
+              <h1 className="font-semibold leading-tight">Bán hàng chi tiết</h1>
+              <p className="text-xs text-muted tabular">
+                {sales.length} lần bán · {qty} bánh · {formatCurrency(total)}
+              </p>
+            </div>
           </div>
+          <PublicExportButton token={token} availableMonths={availableMonths} />
         </header>
 
         {sales.length === 0 ? (
