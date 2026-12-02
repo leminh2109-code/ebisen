@@ -27,6 +27,7 @@ export type PublicSaleRow = {
   unit_price: number;
   amount: number;
   source: string | null;
+  banh_per_unit: number;
 };
 /** Kết quả public_sales_view: toàn bộ bán hàng chi tiết (nếu token hợp lệ). */
 export type PublicSalesView =
