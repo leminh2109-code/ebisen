@@ -1,0 +1,1 @@
+-- Giữ chỗ: migration của dự án khác dùng chung database. Không sửa.

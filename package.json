@@ -9,7 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "db:reset": "supabase db reset",
-    "db:push": "supabase db push",
+    "db:push": "node scripts/db-push.mjs",
     "airtable:discover": "tsx scripts/airtable-discover.ts",
     "airtable:migrate": "tsx scripts/airtable-migrate.ts",
     "airtable:reconcile": "tsx scripts/airtable-reconcile.ts"

@@ -89,6 +89,11 @@ npx supabase migration repair --status applied 0001 0002 0003 0004 0005 0006 000
 ```
 Sau bước này `migration list` phải hiện đủ cả LOCAL và REMOTE cho 0001–0008.
 
+**⚠️ Database dùng chung với Life OS.** Chỉ push bằng `npm run db:push` (tự tạo file giữ
+chỗ `*_other_project.sql`). **TUYỆT ĐỐI KHÔNG `migration repair --status reverted`** dù CLI
+gợi ý — lần push sau sẽ chạy lại migration cũ, ghi đè view P&L (mất lương/thưởng) và nhập
+trùng dữ liệu seed (đã xảy ra 02/12/2026). Đừng `| tail` output của db push.
+
 **Vòng đời thường ngày:**
 ```
 npx supabase migration new <ten_mo_ta>   # tạo file <timestamp>_<ten>.sql trong supabase/migrations
